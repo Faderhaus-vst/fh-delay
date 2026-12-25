@@ -183,7 +183,7 @@ int main()
     }
 
     // Pegel mit Standardwerten wie FH Inspect: 1 s Stille, dann 1 kHz in 6-dB-Stufen je 0,5 s bis -18 dBFS,
-    // gemessen im letzten Viertel der -18-dB-Stufe. kHs Delay: +2,1 dB; PB 1.0.0 lag bei +4,7 dB.
+    // gemessen im letzten Viertel der -18-dB-Stufe. Referenz Delay: +2,1 dB; PB 1.0.0 lag bei +4,7 dB.
     {
         DelayDsp dsp;
         dsp.prepare (sr, 512, 2);
@@ -200,7 +200,7 @@ int main()
             }
         processAll (dsp, x, {});
         const float gainDb = rmsDb (x, x.getNumSamples() - seg / 2, seg / 2) - (-18.0f - 3.0103f);
-        r.check (gainDb > 1.0f && gainDb < 3.0f, "Standardwerte: Pegel " + fmt (gainDb, 1) + " dB (Ziel wie kHs ~+2 dB)");
+        r.check (gainDb > 1.0f && gainDb < 3.0f, "Standardwerte: Pegel " + fmt (gainDb, 1) + " dB (Ziel wie die Referenz ~+2 dB)");
         r.check (near (rmsDb (x, x.getNumSamples() - seg / 2, seg / 2, 0), rmsDb (x, x.getNumSamples() - seg / 2, seg / 2, 1), 0.05f),
                  "Standardwerte: links und rechts gleich laut");
     }
